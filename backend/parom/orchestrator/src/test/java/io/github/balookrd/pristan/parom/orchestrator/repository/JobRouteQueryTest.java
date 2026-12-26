@@ -35,7 +35,8 @@ class JobRouteQueryTest {
     @BeforeEach
     void setUp() {
         jobRepository.deleteAll();
-        hmsJobRepository.deleteAll();
+        // Scheduled HMS coordination may update @Version between loading and deleting rows.
+        hmsJobRepository.deleteAllInBatch();
 
         jobRepository.saveAll(List.of(
                 job("route-direct", "dc-1", "dc2"),
