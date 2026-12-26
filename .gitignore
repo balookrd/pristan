@@ -92,3 +92,4 @@ private/
 # Собранный UI: Vite кладет бандлы в ресурсы Spring Boot при сборке (npm run build:all),
 # CI и релиз собирают их сами
 backend/**/src/main/resources/static/
+/.agent-memory/
